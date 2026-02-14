@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine For You</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="slider" id="slider">
+
+    <!-- Slide 1 -->
+    <div class="slide">
+        <h1 class="glow">Happy Valentine's Day 💖</h1>
+        <p>
+            From the moment you came into my life,  
+            everything became warmer and brighter.
+        </p>
+        <button onclick="nextSlide()">Next</button>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+        <h1>You Are My Favorite Person</h1>
+        <p>
+            I don’t need a perfect world,  
+            I just need you by my side.  
+            Every second with you feels magical.
+        </p>
+        <button onclick="nextSlide()">Next</button>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+        <h1 class="glow">Forever With You 🌹</h1>
+        <p>
+            This flower blooms for you,  
+            just like my heart blooms every time I talk to you.
+        </p>
+
+        <div class="rose-container">
+<svg viewBox="0 0 300 420" width="280">
+
+  <!-- DEFINITIONS -->
+  <defs>
+    <radialGradient id="roseGrad" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#ffd6e0"/>
+      <stop offset="50%" stop-color="#ff4d6d"/>
+      <stop offset="100%" stop-color="#800020"/>
+    </radialGradient>
+
+    <radialGradient id="centerGrad" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#ff9eb5"/>
+      <stop offset="100%" stop-color="#ff4d6d"/>
+    </radialGradient>
+  </defs>
+
+  <!-- PETAL TEMPLATE -->
+  <g id="petal">
+    <ellipse cx="0" cy="-45" rx="28" ry="45"
+             fill="url(#roseGrad)"/>
+  </g>
+
+  <!-- MAIN FLOWER -->
+  <g transform="translate(150,110)">
+    <use href="#petal"/>
+    <use href="#petal" transform="rotate(72)"/>
+    <use href="#petal" transform="rotate(144)"/>
+    <use href="#petal" transform="rotate(216)"/>
+    <use href="#petal" transform="rotate(288)"/>
+    <circle cx="0" cy="0" r="22" fill="url(#centerGrad)"/>
+  </g>
+
+  <!-- LEFT SMALL FLOWER -->
+  <g transform="translate(95,180) scale(0.65)">
+    <use href="#petal"/>
+    <use href="#petal" transform="rotate(72)"/>
+    <use href="#petal" transform="rotate(144)"/>
+    <use href="#petal" transform="rotate(216)"/>
+    <use href="#petal" transform="rotate(288)"/>
+    <circle cx="0" cy="0" r="22" fill="url(#centerGrad)"/>
+  </g>
+
+  <!-- RIGHT SMALL FLOWER -->
+  <g transform="translate(205,190) scale(0.65)">
+    <use href="#petal"/>
+    <use href="#petal" transform="rotate(72)"/>
+    <use href="#petal" transform="rotate(144)"/>
+    <use href="#petal" transform="rotate(216)"/>
+    <use href="#petal" transform="rotate(288)"/>
+    <circle cx="0" cy="0" r="22" fill="url(#centerGrad)"/>
+  </g>
+
+  <!-- STEM -->
+  <rect x="145" y="140" width="10" height="220"
+        fill="#1b4332" rx="5"/>
+
+  <!-- BRANCHES -->
+  <rect x="110" y="180" width="6" height="90"
+        fill="#1b4332" rx="3"
+        transform="rotate(-35 110 180)"/>
+
+  <rect x="190" y="190" width="6" height="90"
+        fill="#1b4332" rx="3"
+        transform="rotate(35 190 190)"/>
+
+  <!-- LEAVES -->
+  <ellipse cx="110" cy="270" rx="40" ry="18"
+           fill="#2d6a4f"
+           transform="rotate(-25 110 270)"/>
+
+  <ellipse cx="190" cy="285" rx="40" ry="18"
+           fill="#2d6a4f"
+           transform="rotate(25 190 285)"/>
+
+</svg>
+        </div>
+
+
+    </div>
+
+</div>
+
+<!-- JS -->
+<script src="script.js"></script>
+<script>
+document.querySelector("svg").addEventListener("click", function(e){
+
+  for (let i = 0; i < 15; i++) {
+
+    const love = document.createElement("div");
+    love.innerHTML = "🌷";
+
+    love.style.position = "fixed";
+    love.style.left = e.clientX + "px";
+    love.style.top = e.clientY + "px";
+    love.style.fontSize = "22px";
+    love.style.pointerEvents = "none";
+    love.style.transition = "all 1s ease-out";
+
+    document.body.appendChild(love);
+
+    // random arah X (kanan kiri)
+    const randomX = (Math.random() - 0.5) * 200; 
+    const randomY = - (Math.random() * 150 + 50); 
+
+    setTimeout(() => {
+      love.style.transform = `translate(${randomX}px, ${randomY}px) scale(1.5)`;
+      love.style.opacity = "0";
+    }, 10);
+
+    setTimeout(() => {
+      love.remove();
+    }, 1000);
+  }
+
+});
+</script>
+
+
+</body>
+</html>
